@@ -95,8 +95,8 @@ WindEstimator::update(uint64_t time_now)
 	const float dt = (float)(time_now - _time_last_update) * 1e-6f;
 	_time_last_update = time_now;
 
-	// if initial fast learning is enabled and we are in the first 5 minutes of flight time, multiply _tas_scale_psd by 100
-	const float tas_psd_multiplier = (_tas_scale_fast_initial_learning && (time_now - _time_initialised < kTASScaleFastLearnTime)) ?
+	// if airspeed scale is at default (1.0) and we are in the first 5 minutes of flight time, multiply _tas_scale_psd by 100 for faster learning
+	const float tas_psd_multiplier = (fabsf(_scale_init - 1.0f) < FLT_EPSILON && (time_now - _time_initialised < kTASScaleFastLearnTime)) ?
 					 kTASScalePSDMultiplier : 1.f;
 
 	matrix::Matrix3f Qk;
